@@ -1,1 +1,60 @@
-add site
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Cinema Plus 4 | عالم السينما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cinema Plus 4"><span class="brand-mark">C</span><span>CINEMA <b>PLUS 4</b></span></a>
+    <nav class="nav"><a class="active" href="#home">الرئيسية</a><a href="#movies">الأفلام</a><a href="#series">المسلسلات</a><a href="#categories">التصنيفات</a></nav>
+    <div class="actions"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن فيلم أو مسلسل..."></label><button class="icon-btn" id="favoritesBtn" title="المفضلة">♡</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> عالمك السينمائي في مكان واحد</div>
+        <h1>اكتشف قصتك<br><em>التالية</em></h1>
+        <p>أحدث الأفلام والمسلسلات، اختيارات مميزة، وتجربة تصفح ممتعة بتصميم يجمع كل ما تحبه.</p>
+        <div class="hero-buttons"><a class="primary-btn" href="#movies">استكشف الآن <span>←</span></a><a class="ghost-btn" href="#categories">اكتشف التصنيفات</a></div>
+        <div class="hero-meta"><span>✦ اختيارات منتقاة</span><span>◈ تجربة عربية</span><span>▣ يعمل على كل الأجهزة</span></div>
+      </div>
+      <div class="hero-art" aria-label="ملصق سينمائي تجريدي">
+        <div class="poster-glow"></div><div class="poster-card poster-back"></div><div class="poster-card poster-front"><div class="poster-kicker">CINEMA ORIGINAL</div><div class="poster-title">THE<br>STORY</div><div class="poster-line"></div><div class="poster-caption">EVERY FRAME<br>HAS A STORY</div></div>
+        <div class="floating-tag">اختيار الأسبوع <b>★ 9.2</b></div>
+      </div>
+      <div class="hero-bottom"><span>01</span><div class="progress"><i></i></div><span>03</span></div>
+    </section>
+
+    <section class="quick-stats">
+      <div><b>اختيارات يومية</b><span>محتوى يستحق وقتك</span></div><div><b>تصنيفات متنوعة</b><span>اعثر على مزاجك</span></div><div><b>قائمة المفضلة</b><span>احتفظ بما تحب</span></div>
+    </section>
+
+    <section class="section" id="movies">
+      <div class="section-heading"><div><span class="section-kicker">اختر ما يناسبك</span><h2>أبرز الأعمال</h2></div><a href="#movies" class="see-all">عرض الكل <span>←</span></a></div>
+      <div class="filters" id="categories">
+        <button class="filter active" data-filter="الكل">الكل</button><button class="filter" data-filter="أكشن">أكشن</button><button class="filter" data-filter="دراما">دراما</button><button class="filter" data-filter="خيال علمي">خيال علمي</button><button class="filter" data-filter="كوميديا">كوميديا</button>
+      </div>
+      <div class="movie-grid" id="movieGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أو تصنيفاً آخر.</div>
+    </section>
+
+    <section class="wide-promo" id="series">
+      <div><span class="section-kicker">تجربة مشاهدة أفضل</span><h2>ليلتك تستحق<br>قصة رائعة.</h2><p>أنشئ قائمتك الخاصة واحتفظ بالأعمال التي تريد مشاهدتها لاحقاً.</p><a href="#movies" class="primary-btn">ابدأ الاستكشاف <span>←</span></a></div>
+      <div class="promo-symbol">C<span>+</span></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span><span>CINEMA <b>PLUS 4</b></span></a><p>© 2026 Cinema Plus 4 — صُمم لعشّاق السينما.</p><span class="footer-note">هذا قالب واجهة تجريبية. أضف فقط المحتوى وروابط المشاهدة التي تملك حق استخدامها.</span></footer>
+
+  <div class="modal" id="movieModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel"><button class="modal-close" data-close aria-label="إغلاق">×</button><div class="modal-poster" id="modalPoster"></div><div class="modal-info"><span class="section-kicker" id="modalCategory"></span><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-meta" id="modalMeta"></div><button class="primary-btn" id="modalFavorite">♡ أضف إلى المفضلة</button><p class="modal-note">يمكن ربط زر المشاهدة بمصدر فيديو مرخّص عند تجهيز المحتوى.</p></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>

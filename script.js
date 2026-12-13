@@ -1,0 +1,30 @@
+const movies = [
+ {id:1,title:"رحلة إلى المجهول",year:2026,genre:"خيال علمي",rating:"9.2",type:"فيلم",desc:"رحلة مشوقة إلى عالم جديد، حيث يواجه الأبطال أسراراً لم يتوقعوها. هذا العمل التجريبي يوضح طريقة عرض تفاصيل الأفلام داخل الموقع.",poster:"https://images.unsplash.com/photo-1440404653325-ab127d49abb1?w=700&q=85"},
+ {id:2,title:"مدينة الظلال",year:2025,genre:"أكشن",rating:"8.8",type:"فيلم",desc:"في مدينة لا تنام، تبدأ مطاردة تكشف شبكة من الأسرار والقرارات الصعبة.",poster:"https://images.unsplash.com/photo-1489599849927-2ee91c4?auto=format&fit=crop&w=700&q=85"},
+ {id:3,title:"آخر الحكايات",year:2026,genre:"دراما",rating:"8.6",type:"مسلسل",desc:"حكاية إنسانية عن العائلة والذكريات والفرص الثانية.",poster:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=85"},
+ {id:4,title:"مهمة منتصف الليل",year:2025,genre:"أكشن",rating:"8.9",type:"فيلم",desc:"مهمة واحدة، ووقت محدود، وفريق عليه أن يثق ببعضه لإنجاز المستحيل.",poster:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=85"},
+ {id:5,title:"ضحكة أخيرة",year:2024,genre:"كوميديا",rating:"8.1",type:"فيلم",desc:"مواقف طريفة تقلب يوماً عادياً إلى مغامرة لا تُنسى.",poster:"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=700&q=85"},
+ {id:6,title:"ما وراء النجوم",year:2026,genre:"خيال علمي",rating:"9.0",type:"مسلسل",desc:"فريق من المستكشفين يقترب من اكتشاف قد يغير فهم البشرية للكون.",poster:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=85"},
+ {id:7,title:"قلب من زجاج",year:2025,genre:"دراما",rating:"8.4",type:"فيلم",desc:"قصة عن الشجاعة والتسامح وبداية جديدة بعد سنوات من الصمت.",poster:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700&q=85"},
+ {id:8,title:"الطريق السري",year:2024,genre:"أكشن",rating:"8.7",type:"فيلم",desc:"رحلة مليئة بالمفاجآت عبر طرق لم تظهر على أي خريطة.",poster:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700&q=85"}
+];
+const grid=document.getElementById("movieGrid"), search=document.getElementById("searchInput"), empty=document.getElementById("emptyState");
+let activeFilter="الكل", favorites=JSON.parse(localStorage.getItem("cp4-favorites")||"[]"), selected=null, favoritesOnly=false;
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=movies.filter(m=>(activeFilter==="الكل"||m.genre===activeFilter)&&(!favoritesOnly||favorites.includes(m.id))&&(!q||(m.title+" "+m.genre+" "+m.year).toLowerCase().includes(q)));
+ grid.innerHTML=list.map(m=>`<article class="movie-card" data-id="${m.id}"><div class="movie-poster"><img src="${m.poster}" alt="ملصق ${m.title}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#30415d,#9a6844,#101827)'"><span class="rating">★ ${m.rating}</span><button class="heart ${favorites.includes(m.id)?"saved":""}" data-heart="${m.id}" aria-label="إضافة للمفضلة">${favorites.includes(m.id)?"♥":"♡"}</button></div><div class="movie-info"><h3>${m.title}</h3><span>${m.year}<i class="dot">•</i>${m.genre}<i class="dot">•</i>${m.type}</span></div></article>`).join("");
+ empty.hidden=list.length!==0;
+}
+function save(){localStorage.setItem("cp4-favorites",JSON.stringify(favorites));}
+grid.addEventListener("click",e=>{const heart=e.target.closest("[data-heart]");if(heart){e.stopPropagation();const id=Number(heart.dataset.heart);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();return;}const card=e.target.closest("[data-id]");if(card)openModal(Number(card.dataset.id));});
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");btn.classList.add("active");activeFilter=btn.dataset.filter;favoritesOnly=false;document.getElementById("favoritesBtn").classList.remove("selected");render();}));
+search.addEventListener("input",render);
+document.getElementById("favoritesBtn").addEventListener("click",()=>{favoritesOnly=!favoritesOnly;document.getElementById("favoritesBtn").classList.toggle("selected",favoritesOnly);activeFilter="الكل";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="الكل"));render();document.getElementById("movies").scrollIntoView({behavior:"smooth"});});
+function openModal(id){selected=movies.find(m=>m.id===id);document.getElementById("modalTitle").textContent=selected.title;document.getElementById("modalCategory").textContent=selected.genre;document.getElementById("modalDescription").textContent=selected.desc;document.getElementById("modalMeta").textContent=`${selected.year}  •  ${selected.type}  •  ★ ${selected.rating}`;document.getElementById("modalPoster").style.backgroundImage=`linear-gradient(0deg,#0b122088,#0b122022),url("${selected.poster}")`;document.getElementById("modalPoster").style.backgroundSize="cover";document.getElementById("modalFavorite").textContent=favorites.includes(id)?"♥ في المفضلة":"♡ أضف إلى المفضلة";document.getElementById("movieModal").classList.add("open");document.getElementById("movieModal").setAttribute("aria-hidden","false");}
+document.getElementById("modalFavorite").addEventListener("click",()=>{if(!selected)return;favorites=favorites.includes(selected.id)?favorites.filter(x=>x!==selected.id):[...favorites,selected.id];save();document.getElementById("modalFavorite").textContent=favorites.includes(selected.id)?"♥ في المفضلة":"♡ أضف إلى المفضلة";render();});
+document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeModal));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+function closeModal(){document.getElementById("movieModal").classList.remove("open");document.getElementById("movieModal").setAttribute("aria-hidden","true");}
+document.getElementById("menuBtn").addEventListener("click",()=>document.querySelector(".nav").classList.toggle("show"));
+render();
